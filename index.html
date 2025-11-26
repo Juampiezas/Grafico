@@ -1,0 +1,107 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Ventas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header class="header">
+        <h1>Dashboard de Ventas</h1>
+        <p>Visualiza y gestiona tus datos de ventas</p>
+    </header>
+
+    <main class="main">
+        <div class="grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="card">
+                    <h2 class="card-title">Agregar Datos</h2>
+                    <form id="salesForm">
+                        <div class="form-group">
+                            <label class="form-label" for="month">Mes</label>
+                            <select class="form-select" id="month" required>
+                                <option value="">Selecciona un mes</option>
+                                <option value="Enero">Enero</option>
+                                <option value="Febrero">Febrero</option>
+                                <option value="Marzo">Marzo</option>
+                                <option value="Abril">Abril</option>
+                                <option value="Mayo">Mayo</option>
+                                <option value="Junio">Junio</option>
+                                <option value="Julio">Julio</option>
+                                <option value="Agosto">Agosto</option>
+                                <option value="Septiembre">Septiembre</option>
+                                <option value="Octubre">Octubre</option>
+                                <option value="Noviembre">Noviembre</option>
+                                <option value="Diciembre">Diciembre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="amount">Monto ($)</label>
+                            <input type="number" class="form-input" id="amount" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Agregar</button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">Limpiar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Data Table -->
+                <div class="card data-table" id="tableCard" style="display: none;">
+                    <h2 class="card-title">Datos de Ventas</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th style="text-align: right;">Monto</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                        <tfoot id="tableFoot"></tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="card">
+                <div class="chart-header">
+                    <h2 class="card-title" style="margin-bottom: 0;">Gráfico de Ventas</h2>
+                    <div class="chart-types">
+                        <button class="chart-type-btn active" data-type="bar">Barras</button>
+                        <button class="chart-type-btn" data-type="line">Líneas</button>
+                        <button class="chart-type-btn" data-type="doughnut">Circular</button>
+                    </div>
+                </div>
+                
+                <div class="chart-container" id="chartContainer">
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="stats" id="statsContainer" style="display: none;">
+                    <div class="stat">
+                        <div class="stat-value primary" id="totalStat">$0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="countStat">0</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value secondary" id="avgStat">$0</div>
+                        <div class="stat-label">Promedio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+<script src="script.js"></script>
+
+
+</body>
+</html>
